@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker's Gym Monte Grande</title>
+<meta name="claude:search" content="Prototipo de sitio web para Docker's Gym, gimnasio de musculación y cardio en Monte Grande. Muestra máquinas animadas, una polea para probar repeticiones, beneficios, rutinas para mujeres, horarios, mapa y un formulario de inscripción que arma una rutina semanal. Abre con una intro de persiana metálica que se levanta. Estética negra, amarilla y de piso granítico.">
+<meta name="description" content="Gimnasio de musculación y cardio en Valette 66, Monte Grande. Mirá las máquinas, armá tu rutina y anotate por WhatsApp.">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ÍCONOS: se usan con <svg class="ico"><use href="#i-nombre"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fuerza" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-postura" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.2"/><path d="M12 8v7M6 10l6-1.5 6 1.5M12 15l-3.5 7M12 15l3.5 7"/></symbol>
+  <symbol id="i-confianza" viewBox="0 0 24 24"><path d="M12 21C5 16 2.5 12.5 2.5 8.800A4.8 4.8 0 0 1 12 6.500a4.8 4.8 0 0 1 9.5 2.300C21.5 12.5 19 16 12 21z"/><path d="M6 12h3l1.5-3 3 5.500L15 12h3"/></symbol>
+  <symbol id="i-entrenador" viewBox="0 0 24 24"><path d="M3 9h11.500a5.5 5.5 0 1 1-5 7.800L3 13z"/><circle cx="14.5" cy="14.5" r="1.8"/><path d="M9 5V3M13 5l1-2M5 5 4 3"/></symbol>
+  <symbol id="i-cardio" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="4"/><circle cx="18.5" cy="16.5" r="4"/><path d="m5.5 16.5 4-8h6l3 8M9.5 8.500l3.5 8h-7.500M15.5 8.5 14.5 5H18M8 6h4"/></symbol>
+  <symbol id="i-espacio" viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6M8 12h8"/></symbol>
+  <symbol id="i-pago" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 3"/></symbol>
+  <symbol id="i-lugar" viewBox="0 0 24 24"><path d="M12 22s7.5-7 7.5-12.500a7.5 7.5 0 0 0-15 0C4.5 15 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+  <symbol id="i-pesa" viewBox="0 0 24 24"><path d="M5 6v12M2 9v6M19 6v12M22 9v6M5 12h14"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17 7h.01"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 22V13h3.500l.5-4h-4V7c0-1.2.6-2 2-2h2V1.700C17 1.5 16 1.5 15 1.500c-3 0-5 1.8-5 5V9H6.500v4H10v9z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="m2.5 21.5 1.4-5A9.5 9.5 0 1 1 7.5 20z"/><path d="M8.5 7.500c-1 1-.8 3 1.7 5.500s4.5 2.8 5.5 1.700l-2-1.7-1.2.8c-1-.5-1.8-1.3-2.3-2.300l.8-1.200z"/></symbol>
+  <symbol id="i-hueso" viewBox="0 0 24 24"><path d="M8 13.5 13.5 8a3 3 0 1 1 4.8-2.3A3 3 0 1 1 16 10.5L10.5 16a3 3 0 1 1-4.8 2.3A3 3 0 1 1 8 13.5z"/></symbol>
+  <symbol id="i-ciclo" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6M20.5 3v5h-5"/></symbol>
+  <symbol id="i-cuidado" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6zM12 8v7M8.5 11.5h7"/></symbol>
+</svg>
+
+<!-- INTRO: la persiana del gimnasio. Se ve una vez por visita -->
+<div class="persiana" id="persiana">
+  <div class="chapa"><p>Docker's<br>Gym</p></div>
+  <button type="button" id="subirPersiana"><svg viewBox="0 0 60 24" aria-hidden="true"><path d="M8 22V8H52V22" /></svg>Levantá la persiana</button>
+</div>
+<script>try { if (sessionStorage.getItem('persiana') || location.hash) document.getElementById('persiana').hidden = true; } catch {}</script>
+<noscript><style>.persiana{display:none}</style></noscript>
+
+<!-- Cinta de prototipo: borrar esta línea cuando el cliente apruebe la web -->
+<p class="prototipo">Prototipo de diseño. Todavía no es el sitio oficial de Docker's Gym.</p>
+
+<header class="cabecera">
+  <a class="marca" href="#inicio" aria-label="Docker's Gym, ir al inicio"><img src="img/logo.svg" alt="" width="44" height="52"><span>Docker's Gym</span></a>
+  <button class="menu-boton" id="menuBoton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu">
+    <a href="#maquinas">Máquinas</a>
+    <a href="#proba">Probá</a>
+    <a href="#beneficios">Beneficios</a>
+    <a href="#mujeres">Mujeres</a>
+    <a href="#lugar">El lugar</a>
+    <a href="#ubicacion">Horarios y mapa</a>
+    <a class="boton chico" href="#anotate">Anotarme</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- PORTADA -->
+<section class="portada" id="inicio">
+  <div class="portada-foto" id="portadaFoto"></div>
+  <canvas id="tiza" aria-hidden="true"></canvas>
+  <div class="portada-texto">
+    <h1><span>La barra</span> <span>no se levanta</span> <span>sola</span></h1>
+    <ul class="claves">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-pesa"/></svg>Musculación y cardio</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-lugar"/></svg>Valette 66, Monte Grande</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg>Lunes a viernes de 8 a 23, sábados de 12 a 17</li>
+    </ul>
+    <div class="acciones">
+      <a class="boton" href="#anotate"><svg class="ico" aria-hidden="true"><use href="#i-pesa"/></svg>Anotarme</a>
+      <a class="boton borde" href="#maquinas">Ver las máquinas</a>
+    </div>
+    <p class="estado" id="estado"></p>
+  </div>
+  <img class="portada-logo" src="img/logo-animado.svg" alt="Logo de Docker's Gym: un brazo flexionado" width="816" height="964">
+</section>
+
+<!-- MÁQUINAS -->
+<section class="maquinas" id="maquinas">
+  <div class="cabeza">
+    <h2>Fierros para todo el cuerpo</h2>
+    <p>Elegí qué querés entrenar y mirá con qué se trabaja.</p>
+  </div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar máquinas por grupo muscular"></div>
+  <div class="baldosas" id="baldosas"></div>
+</section>
+
+<!-- PROBÁ UNA REPETICIÓN -->
+<section class="proba" id="proba">
+  <div class="proba-texto">
+    <h2>Probá una repetición</h2>
+    <p>Poné el perno en el peso que quieras. Mantené apretado para subir y soltá para bajar.</p>
+    <label for="peso">Peso: <strong id="pesoTexto">40 kg</strong></label>
+    <input type="range" id="peso" min="10" max="120" step="10" value="40">
+    <button class="boton grande" id="levantar" type="button">Mantené apretado</button>
+    <p class="aliento" id="aliento" aria-live="polite">Hacé 10 y te contamos algo.</p>
+  </div>
+  <div class="proba-maquina" id="probaMaquina">
+    <svg id="polea" viewBox="0 0 420 500" role="img" aria-label="Pila de pesas de una polea"></svg>
+    <p class="reps"><b id="reps">0</b> <span>de 10</span></p>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="beneficios" id="beneficios">
+  <div class="cabeza">
+    <h2>Entrenar te cambia más que el cuerpo</h2>
+    <p>También soltás tensiones, bajás la ansiedad y despejás la cabeza.</p>
+  </div>
+  <ul>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-fuerza"/></svg><h3>Más fuerza y energía</h3><p>Con músculos más fuertes rendís mejor todo el día: subir escaleras, cargar bolsas, llegar con pilas a la noche.</p></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-postura"/></svg><h3>Mejor postura, menos dolores</h3><p>Un cuerpo firme cuida las articulaciones y ayuda a aflojar las molestias de espalda y cuello.</p></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-confianza"/></svg><h3>Más confianza</h3><p>Ver y sentir cómo progresás te levanta el ánimo y la seguridad en vos.</p></li>
+  </ul>
+</section>
+
+<!-- MUJERES -->
+<section class="mujeres" id="mujeres">
+  <div class="mujeres-texto">
+    <h2>Mujeres: el fierro también es de ustedes</h2>
+    <p>El músculo responde igual al entrenamiento. Lo que cambia es qué querés trabajar, así que el foco lo elegís vos.</p>
+    <div class="focos" id="focos" role="group" aria-label="Elegí el foco de la rutina"></div>
+    <div class="dia-ejemplo" id="diaEjemplo" aria-live="polite"></div>
+    <a class="boton grande" href="#anotate" id="armarSemana">Armar mi semana con este foco</a>
+  </div>
+  <svg class="barra" id="munecaMujeres" viewBox="90 -20 520 450" role="img" aria-label="Dibujo animado de una mujer levantando mancuernas"></svg>
+  <ul>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-entrenador"/></svg><h3>Empezás con el peso que puedas</h3><p>El entrenador te enseña la técnica y van sumando de a poco.</p></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-hueso"/></svg><h3>Fuerza para tus huesos</h3><p>Entrenar con peso ayuda a cuidar la densidad ósea, clave a partir de la menopausia.</p></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-ciclo"/></svg><h3>Días con menos pilas</h3><p>Si por el ciclo venís más cansada, ese día bajás el peso y seguís.</p></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-cuidado"/></svg><h3>Embarazo o posparto</h3><p>Primero el visto bueno de tu médico, y contale al entrenador.</p></li>
+  </ul>
+</section>
+
+<!-- EL LUGAR -->
+<section class="lugar" id="lugar">
+  <div class="cabeza">
+    <h2>Un galpón de verdad, con gente que te corrige</h2>
+  </div>
+  <figure>
+    <img src="img/salon.jpg" alt="Salón de Docker's Gym con poleas, bancos y discos sobre piso granítico" loading="lazy" width="1728" height="693">
+  </figure>
+  <ul class="datos">
+    <li><svg class="ico" aria-hidden="true"><use href="#i-entrenador"/></svg><h3>Entrenador en el salón</h3><p>Te arma la rutina, te muestra cada ejercicio y te corrige la postura.</p></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-cardio"/></svg><h3>Zona de cardio</h3><p>Bicis fijas y cinta para entrar en calor o cerrar el entrenamiento.</p></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-espacio"/></svg><h3>Salón amplio y con espejos</h3><p>Lugar para moverte entre máquinas, controlar tu técnica y tele de fondo.</p></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-pago"/></svg><h3>Pagás como te quede cómodo</h3><p>Efectivo o Mercado Pago.</p></li>
+  </ul>
+  <a class="puntaje" href="https://www.google.com/maps/search/?api=1&query=Docker%27s%20GYM%20Valette%2066%20Monte%20Grande&query_place_id=ChIJTWCYdFbRvJURSkczGE3FhT8" target="_blank" rel="noopener">
+    <b>4,7</b><span>sobre 5 en Google, con 137 reseñas (diciembre de 2026). Leelas en Google Maps</span>
+  </a>
+</section>
+
+<!-- INSCRIPCIÓN Y RUTINA -->
+<section class="anotate" id="anotate">
+  <div class="anotate-arriba" id="escena">
+    <div class="cabeza">
+      <h2>Anotate y cargá la barra</h2>
+      <p>Con cada respuesta le sumás un disco. Al final te llevás tu rutina y se la mandás al gimnasio por WhatsApp.</p>
+      <div class="quien" role="group" aria-label="Quién levanta la barra"><button type="button" data-ella="0" aria-pressed="true">Entrena él</button><button type="button" data-ella="1" aria-pressed="false">Entrena ella</button></div>
+    </div>
+    <svg class="barra" id="barra" viewBox="0 -20 700 450" role="img" aria-label="Dibujo animado de una persona levantando una barra que se carga a medida que completás el formulario"></svg>
+  </div>
+
+  <div class="anotate-columnas">
+    <form id="formulario" novalidate>
+      <fieldset>
+        <legend>¿Qué buscás?</legend>
+        <div class="opciones">
+          <input type="radio" name="objetivo" id="obj-musculo" value="musculo"><label for="obj-musculo">Ganar músculo</label>
+          <input type="radio" name="objetivo" id="obj-fuerza" value="fuerza"><label for="obj-fuerza">Tener más fuerza</label>
+          <input type="radio" name="objetivo" id="obj-forma" value="forma"><label for="obj-forma">Ponerme en forma</label>
+          <input type="radio" name="objetivo" id="obj-volver" value="volver"><label for="obj-volver">Volver a entrenar</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Cuánta experiencia tenés?</legend>
+        <div class="opciones">
+          <input type="radio" name="nivel" id="niv-cero" value="cero"><label for="niv-cero">Arranco de cero</label>
+          <input type="radio" name="nivel" id="niv-medio" value="medio"><label for="niv-medio">Ya entrené antes</label>
+          <input type="radio" name="nivel" id="niv-alto" value="alto"><label for="niv-alto">Entreno siempre</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Cuántos días por semana?</legend>
+        <div class="opciones cuatro">
+          <input type="radio" name="dias" id="dia-2" value="2"><label for="dia-2">2</label>
+          <input type="radio" name="dias" id="dia-3" value="3"><label for="dia-3">3</label>
+          <input type="radio" name="dias" id="dia-4" value="4"><label for="dia-4">4</label>
+          <input type="radio" name="dias" id="dia-5" value="5"><label for="dia-5">5</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Dónde ponés el foco?</legend>
+        <div class="opciones">
+          <input type="radio" name="foco" id="foc-parejo" value="parejo" checked><label for="foc-parejo">Todo el cuerpo</label>
+          <input type="radio" name="foco" id="foc-gluteos" value="gluteos"><label for="foc-gluteos">Glúteos y piernas</label>
+          <input type="radio" name="foco" id="foc-superior" value="superior"><label for="foc-superior">Espalda y brazos</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Quién arma la rutina?</legend>
+        <div class="opciones">
+          <input type="radio" name="rutina" id="rut-web" value="web"><label for="rut-web">Quiero la sugerida</label>
+          <input type="radio" name="rutina" id="rut-profe" value="profe"><label for="rut-profe">A criterio del entrenador</label>
+        </div>
+      </fieldset>
+      <fieldset class="tus-datos">
+        <legend>Tus datos</legend>
+        <p><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" name="nombre" autocomplete="name"></p>
+        <p><label for="telefono">Tu WhatsApp</label><input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="11 5555 5555"></p>
+        <p><label for="turno">¿En qué horario vendrías?</label>
+          <select id="turno" name="turno">
+            <option value="A la mañana">A la mañana</option>
+            <option value="Al mediodía">Al mediodía</option>
+            <option value="A la tarde" selected>A la tarde</option>
+            <option value="A la noche">A la noche</option>
+          </select></p>
+        <p><label for="nota">¿Algo que el entrenador tenga que saber? (opcional)</label><textarea id="nota" name="nota" rows="2"></textarea></p>
+      </fieldset>
+      <p class="error" id="error" role="alert"></p>
+      <button class="boton grande" type="submit">Anotarme</button>
+    </form>
+
+    <div class="pizarra" id="pizarra" aria-live="polite"></div>
+  </div>
+
+  <div class="listo" id="listo" hidden tabindex="-1">
+    <h3 id="listoTitulo"></h3>
+    <p>Este es el mensaje que recibe el gimnasio. Tocá el botón y se abre WhatsApp con el texto listo para enviar.</p>
+    <pre id="mensaje"></pre>
+    <div class="acciones">
+      <a class="boton" id="enviar" target="_blank" rel="noopener" href="#"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Enviar por WhatsApp</a>
+      <button class="boton borde" id="copiar" type="button">Copiar mensaje</button>
+    </div>
+  </div>
+</section>
+
+<!-- HORARIOS Y MAPA -->
+<section class="ubicacion" id="ubicacion">
+  <div class="horarios">
+    <h2>Valette 66, Monte Grande</h2>
+    <p id="estado2"></p>
+    <div id="semana"></div>
+    <div class="acciones">
+      <a class="boton" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Docker%27s%20GYM%2C%20Av.%20Luciano%20Valette%2066%2C%20Monte%20Grande&destination_place_id=ChIJTWCYdFbRvJURSkczGE3FhT8"><svg class="ico" aria-hidden="true"><use href="#i-lugar"/></svg>Cómo llegar</a>
+    </div>
+  </div>
+  <div class="mapa" id="mapa">
+    <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Docker%27s%20GYM%20Valette%2066%20Monte%20Grande&query_place_id=ChIJTWCYdFbRvJURSkczGE3FhT8"><b>66</b><span>Av. Luciano Valette<br>Monte Grande, Buenos Aires</span><em>Abrir el mapa en Google Maps</em></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="img/logo.svg" alt="Docker's Gym Fitness Place" width="120" height="142" loading="lazy">
+  <div class="redes">
+    <a href="https://www.instagram.com/dockers.gym/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg><b>Instagram</b><span>@dockers.gym</span></a>
+    <a href="https://www.facebook.com/p/Dockers-GYM-Fitness-Place-100063714782966/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg><b>Facebook</b><span>Docker's GYM - Fitness Place</span></a>
+    <a href="https://wa.me/5491150450710" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><b>WhatsApp</b><span>11 5045-0710</span></a>
+  </div>
+  <button class="bajar" id="bajarPersiana" type="button">Bajar la persiana</button>
+</footer>
+
+<a class="flotante" href="https://wa.me/5491150450710?text=Hola%2C%20quiero%20info%20del%20gimnasio" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+
+<script src="script.js"></script>
+</body>
+</html>
